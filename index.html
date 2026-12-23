@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
   --cell:48px;--green:#2F5D3A;--green2:#244A2E;--gold:#D9A93B;--gold2:#F2CF6E;
   --cream:#FBF3DD;--cream2:#F1E4BF;--wood:#6B4226;--ink:#2B2A1F;
 }
@@ -58,11 +59,11 @@ body:before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(data
 .aud-btn .atxt{font-size:14px}
 @media(max-width:430px){
   #gameScreen .aud-btn .atxt{display:none}
-  #gameScreen .aud-btn{min-width:36px;height:34px;padding:0 6px;font-size:16px}
+  #gameScreen .aud-btn{min-width:42px;height:40px;padding:0 6px;font-size:18px}
 }
 
 /* ===== MAP SCREEN ===== */
-#mapScreen{padding:10px 12px 10px;gap:8px;background:rgba(28,16,8,.28)}
+#mapScreen{padding:calc(var(--sat) + 8px) calc(var(--sar) + 12px) calc(var(--sab) + 8px) calc(var(--sal) + 12px);gap:8px;background:rgba(28,16,8,.28)}
 .map-hdr{
   flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
   background:linear-gradient(180deg,#3d7a4c,var(--green));
@@ -226,13 +227,13 @@ body:before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(data
 }
 
 /* ===== GAME SCREEN ===== */
-#gameScreen{padding:6px 8px 8px;gap:5px}
+#gameScreen{padding:calc(var(--sat) + 6px) calc(var(--sar) + 8px) calc(var(--sab) + 4px) calc(var(--sal) + 8px);gap:5px}
 #utilbar{
   flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;
-  height:36px;
+  height:42px;
 }
 #backMap{
-  height:34px;padding:0 11px;border-radius:12px;
+  height:40px;padding:0 11px;border-radius:12px;
   background:linear-gradient(180deg,#3d7a4c,var(--green));border:2px solid var(--gold);
   color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;
   cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3);white-space:nowrap;
@@ -432,7 +433,7 @@ body:before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(data
 #toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.8);background:rgba(36,74,46,.96);color:#fff;border:3px solid var(--gold);font-size:24px;font-weight:800;padding:11px 24px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s;z-index:25}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
-#ov,#hint{position:absolute;inset:0;background:rgba(28,18,8,.74);display:none;align-items:center;justify-content:center;padding:14px;z-index:35;overflow:auto}
+#ov,#hint{position:absolute;inset:0;padding-top:calc(var(--sat) + 14px)!important;padding-bottom:calc(var(--sab) + 14px)!important;background:rgba(28,18,8,.74);display:none;align-items:center;justify-content:center;padding:14px;z-index:35;overflow:auto}
 #hint{z-index:45}
 #ov.on,#hint.on{display:flex}
 .himg{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto 4px}
@@ -460,6 +461,13 @@ body:before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(data
   #boost{height:66px}
   .bt .c{width:44px;height:44px;font-size:22px}
   .bt span{font-size:13.5px}
+}
+@media(max-height:860px){
+  #gameScreen{gap:4px}
+  #top{height:58px}
+  .panel .num{font-size:25px}
+  #bottom{height:clamp(84px,11dvh,110px)}
+  #boost{height:68px}
 }
 </style>
 </head>
